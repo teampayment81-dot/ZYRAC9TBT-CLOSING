@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZYRA C9TBT CLOSING</title>
+<style>
+:root{--bg:#f3f5fb;--card:#fff;--ink:#172033;--muted:#667085;--line:#e4e8f0;--blue:#315efb;--green:#138a5b}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(135deg,#eaf3ff 0%,#dceafa 48%,#f4f8ff 100%);background-attachment:fixed;color:var(--ink);font:14px/1.5 Inter,Segoe UI,Arial,sans-serif}
+.wrap{max-width:1240px;margin:0 auto;padding:30px 24px 48px}
+.top{position:relative;display:flex;justify-content:center;align-items:center;min-height:76px;margin-bottom:22px;text-align:center}
+.top>div:first-child{width:100%}
+h1{font-size:32px;line-height:1.2;letter-spacing:.07em;font-weight:850;margin:0;color:#17365d}
+.sub{display:none}
+
+.uploads{display:grid;grid-template-columns:1fr;gap:12px;margin:18px 0}
+.upload{background:rgba(255,255,255,.96);border:1px solid var(--line);padding:18px 20px;border-radius:14px;box-shadow:0 3px 12px rgba(23,32,51,.04)}
+.upload label{display:block;font-weight:700;font-size:14px;margin-bottom:10px}
+input[type=file]{width:100%;font-size:13px;padding:8px;background:#f8faff;border:1px dashed #cbd5e1;border-radius:9px}
+.hint{color:var(--muted);font-size:12px;margin-top:8px}
+.filter-control{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:14px 0 16px;padding:12px 14px;background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:12px}
+.filter-control label{font-weight:750;color:#344054}
+.filter-control select{min-width:190px;padding:9px 12px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:var(--ink);font:inherit}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:16px 0 22px}
+.kpi{background:rgba(255,255,255,.97);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 3px 12px rgba(23,32,51,.04);min-width:0}
+.kpi .label{color:#58657a;font-size:12px;font-weight:650}
+.kpi .value{font-size:25px;font-weight:780;margin:8px 0 3px;color:#111d36}
+.kpi .meta{font-size:11px;color:var(--muted)}
+.section{background:rgba(255,255,255,.97);border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:16px;box-shadow:0 3px 14px rgba(23,32,51,.035);overflow:hidden}
+.section h2{font-size:18px;margin:0 0 5px}
+.section p{color:var(--muted);font-size:12px;margin:0 0 15px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:760px}
+th,td{padding:13px 14px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{background:#f6f8fc;color:#596579;font-size:11px;text-transform:uppercase;letter-spacing:.045em}
+th:first-child,td:first-child{text-align:left}
+tbody tr:hover{background:#fafbff}
+tbody tr:last-child td{border-bottom:0}
+.total td{font-weight:750;background:#f8f9fc}
+.money{font-variant-numeric:tabular-nums}
+.status{display:inline-block;background:#e8f7ef;color:#087443;border-radius:20px;padding:4px 10px;font-size:11px;font-weight:750}
+.note{font-size:12px;color:var(--muted);margin-top:14px}
+.empty{padding:24px;text-align:center;color:var(--muted)}
+#copyMapping{border:0;border-radius:9px;background:var(--blue);color:#fff;padding:11px 19px;font-weight:750;cursor:pointer;box-shadow:0 3px 8px rgba(49,94,251,.18)}
+#copyMapping:hover{background:#244be0}
+footer{color:var(--muted);font-size:11px;text-align:center;margin-top:22px}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.top{display:block}}
+@media(max-width:560px){.wrap{padding:20px 12px 36px}.cards{grid-template-columns:1fr}.kpi .value{font-size:22px}h1{font-size:26px}.section{padding:15px}}
+</style></head>
+<body><main class="wrap">
+<div class="top"><div><h1>ZYRA C9TBT CLOSING</h1><p class="sub">Approved deposit and withdrawal amounts with processing fee expenses</p></div></div>
+<div class="uploads">
+ <div class="upload"><label for="bothCsvFiles">Upload Deposit CSV, Withdrawal CSV, or Both</label><input id="bothCsvFiles" type="file" accept=".csv,text/csv" multiple></div>
+</div>
+<div class="filter-control"><label for="brandFilter">Filter by Brand</label><select id="brandFilter"><option value="ALL">All Brands</option></select><span class="hint" style="margin:0">Brand options are detected automatically from uploaded CSV files.</span></div>
+<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0 16px">
+<button id="copyMapping" type="button" style="border:0;border-radius:8px;background:#315efb;color:white;padding:10px 18px;font-weight:700;cursor:pointer">Copy A</button>
+<button id="copyMappingB" type="button" style="border:0;border-radius:8px;background:#0f766e;color:white;padding:10px 18px;font-weight:700;cursor:pointer">Copy B</button>
+<span id="copyStatus" style="font-size:12px;color:#667085"></span>
+</div>
+<textarea id="excelMapping" readonly spellcheck="false" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;opacity:0"></textarea>
+<textarea id="excelMappingB" readonly spellcheck="false" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;opacity:0"></textarea>
+<div class="cards">
+ <div class="kpi"><div class="label">Approved Deposit Amount</div><div class="value money" id="depAmount">฿0.00</div><div class="meta" id="depCount">0 approved transactions</div></div>
+ <div class="kpi"><div class="label">Deposit PG Expenses</div><div class="value money" id="depFee">฿0.00</div><div class="meta">Approved deposit processing fees</div></div>
+ <div class="kpi"><div class="label">Approved Withdrawal Amount</div><div class="value money" id="wdAmount">฿0.00</div><div class="meta" id="wdCount">0 final-approved transactions</div></div>
+ <div class="kpi"><div class="label">Withdrawal PG Expenses</div><div class="value money" id="wdFee">฿0.00</div><div class="meta">Final-approved withdrawal processing fees</div></div>
+</div>
+<section class="section"><h2>Gateway Summary</h2><p>Transactions are grouped separately by Brand and Payment Gateway. Brand is hidden here but included in both copy formats. The three excluded manual providers are not counted.</p>
+<div class="table-wrap"><table style="min-width:760px"><thead><tr><th>Payment Gateway</th><th>Deposit</th><th>Deposit PG Expenses</th><th>Withdrawal</th><th>Withdrawal PG Expenses</th></tr></thead><tbody id="gatewayRows"><tr><td colspan="5" class="empty">Upload a Deposit CSV, a Withdrawal CSV, or both to display approved transactions.</td></tr></tbody></table></div>
+
+
+</section>
+
+
+
+<footer>Amounts and PG expenses are calculated directly from the uploaded CSV records.</footer>
+</main>
+<script>
+const initialData = {deposit: [], withdrawal: []};
+let depositRows = initialData.deposit, withdrawalRows = initialData.withdrawal;
+let selectedBrand = 'ALL';
+const money = n => '฿' + (Number(n)||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const moneyWhole = n => '฿' + (Number(n)||0).toLocaleString('en-US',{maximumFractionDigits:0});
+const formatPlain = n => (Number(n)||0).toFixed(2).replace(/\.00$/,'');
+// Deposit amounts are rounded UP after summing each Brand + Payment Gateway.
+const roundDepositTotal = n => { const value = Number(n) || 0; return value > 0 ? Math.ceil(value) : value; };
+const formatWhole = n => String(roundDepositTotal(n));
+// Fees are rounded UP to the next whole unit only after summing each Brand + Payment Gateway.
+// Examples: 0.01 -> 1, 1.00 -> 1, 1.01 -> 2.
+const roundFeeTotal = n => { const value = Math.abs(Number(n) || 0); return value === 0 ? 0 : Math.ceil(value); };
+const formatFee = n => String(-roundFeeTotal(n));
+const num = v => { if(v===null||v===undefined||String(v).trim()==='') return 0; return Number(String(v).replace(/,/g,''))||0; };
+function parseCSV(text){
+ const rows=[];let row=[],field='',quoted=false;
+ for(let i=0;i<text.length;i++){const c=text[i],n=text[i+1];
+  if(quoted){if(c==='"'&&n==='"'){field+='"';i++;}else if(c==='"')quoted=false;else field+=c;}
+  else if(c==='"')quoted=true;else if(c===','){row.push(field);field='';}
+  else if(c==='\n'){row.push(field);rows.push(row);row=[];field='';}
+  else if(c!=='\r')field+=c;
+ }
+ if(field.length||row.length){row.push(field);rows.push(row);}
+ if(!rows.length)return [];
+ const headers=rows.shift().map(x=>x.trim().replace(/^\uFEFF/,''));
+ return rows.filter(r=>r.some(x=>x.trim()!=='')).map(r=>Object.fromEntries(headers.map((h,i)=>[h,(r[i]??'').trim()])));
+}
+// Brand is identified separately for every transaction using its TxId prefix.
+const BRAND_PREFIXES = [
+ {prefix:'ez',brand:'EZ96'}, {prefix:'bm',brand:'BM69'},
+ {prefix:'hot',brand:'HOT321'}, {prefix:'rm',brand:'RM68'},
+ {prefix:'vs',brand:'VS96'}, {prefix:'ong',brand:'ONG66'},
+ {prefix:'sk',brand:'SK69'}, {prefix:'fun',brand:'FUN36'},
+ {prefix:'big',brand:'BIG321'}, {prefix:'rh',brand:'RUSH33'},
+ {prefix:'max',brand:'MAX39'}, {prefix:'jus',brand:'JUS22'},
+ {prefix:'now',brand:'NOW32'}, {prefix:'yes',brand:'YES82'},
+ {prefix:'jk',brand:'JK32'}, {prefix:'ac',brand:'AC69'},
+ {prefix:'zas',brand:'ZAS36'}, {prefix:'og',brand:'OG321'},
+ {prefix:'sa',brand:'SA969'}, {prefix:'gw',brand:'GW96'}
+];
+const EXCLUDED_PROVIDERS = new Set(['MANUAL-GMPAY WD','MANUAL-KOIPAY','MANUAL-666PAY']);
+function normalizeProvider(value){
+ return String(value||'').trim().toUpperCase().replace(/\s*-\s*/g,'-').replace(/\s+/g,' ');
+}
+function isExcludedProvider(value){ return EXCLUDED_PROVIDERS.has(normalizeProvider(value)); }
+function brandForRow(row){
+ const tx=String(row.TxId||'').trim().toLowerCase();
+ const match=BRAND_PREFIXES.find(item=>tx.startsWith(item.prefix));
+ return match ? match.brand : 'UNMAPPED';
+}
+function updateBrandFilter(){
+ const select=document.getElementById('brandFilter');
+ const current=selectedBrand;
+ const brands=[...new Set([...depositRows,...withdrawalRows].map(brandForRow))].sort((a,b)=>a.localeCompare(b));
+ select.innerHTML='<option value="ALL">All Brands</option>'+brands.map(brand=>'<option value="'+escapeHTML(brand)+'">'+escapeHTML(brand)+'</option>').join('');
+ selectedBrand=brands.includes(current)?current:'ALL';
+ select.value=selectedBrand;
+}
+document.getElementById('brandFilter').addEventListener('change',e=>{
+ selectedBrand=e.target.value||'ALL';
+ aggregate();
+ document.getElementById('copyStatus').textContent=selectedBrand==='ALL'?'Showing all brands.':'Showing '+selectedBrand+' only. Copy A and Copy B will include this brand only.';
+});
+function aggregate(){
+ // Exclude the specified manual providers from counts, amounts, fees, and copy outputs.
+ const approvedDep=depositRows.filter(r=>!isExcludedProvider(r['Bank Name']) && (r.Status||'').trim().toLowerCase()==='approved');
+ const approvedWd=withdrawalRows.filter(r=>!isExcludedProvider(r.Provider) && (r['Final Approval Status']||'').trim().toLowerCase()==='approved');
+ const dep=selectedBrand==='ALL'?approvedDep:approvedDep.filter(r=>brandForRow(r)===selectedBrand);
+ const wd=selectedBrand==='ALL'?approvedWd:approvedWd.filter(r=>brandForRow(r)===selectedBrand);
+ const groups={};
+ function add(rows,key,kind){
+   rows.forEach(r=>{
+     const pg=(r[key]||'').trim()||'Unknown';
+     const brand=brandForRow(r);
+     const groupKey=brand+'::'+pg;
+     if(!groups[groupKey])groups[groupKey]={brand,pg,dep:0,depFee:0,depCount:0,wd:0,wdFee:0,wdCount:0};
+     const g=groups[groupKey];
+     if(kind==='dep'){g.dep+=num(r.Amount);g.depFee+=num(r['Processing Fee']);g.depCount++;}
+     else{g.wd+=num(r.Amount);g.wdFee+=num(r['Processing Fee']);g.wdCount++;}
+   });
+ }
+ add(dep,'Bank Name','dep');add(wd,'Provider','wd');
+ const sum=(rows,k)=>rows.reduce((a,r)=>a+num(r[k]),0);
+ // Deposit amount totals are the sum of each Brand + PG subtotal rounded upward.
+ const roundedDepositAmountTotal=Object.values(groups).reduce((total,g)=>total+(g.depCount?roundDepositTotal(g.dep):0),0);
+ document.getElementById('depAmount').textContent=moneyWhole(roundedDepositAmountTotal);
+ document.getElementById('wdAmount').textContent=money(sum(wd,'Amount'));
+ // KPI fee totals match the sum of the rounded per-gateway fees below and in both copy formats.
+ document.getElementById('depCount').textContent=dep.length.toLocaleString()+' approved transactions';
+ document.getElementById('wdCount').textContent=wd.length.toLocaleString()+' final-approved transactions';
+ const entries=Object.values(groups).sort((a,b)=>a.brand.localeCompare(b.brand)||a.pg.localeCompare(b.pg));
+ const roundedDepositFees=entries.reduce((total,g)=>total+(g.depCount?roundFeeTotal(g.depFee):0),0);
+ const roundedWithdrawalFees=entries.reduce((total,g)=>total+(g.wdCount?roundFeeTotal(g.wdFee):0),0);
+ document.getElementById('depFee').textContent=money(roundedDepositFees);
+ document.getElementById('wdFee').textContent=money(roundedWithdrawalFees);
+ const body=document.getElementById('gatewayRows');
+ if(!entries.length){
+   body.innerHTML='<tr><td colspan="6" class="empty">Upload a Deposit CSV, a Withdrawal CSV, or both to display approved transactions.</td></tr>';
+   document.getElementById('excelMapping').value='';
+   document.getElementById('excelMappingB').value='';
+   return;
+ }
+ body.innerHTML=entries.map(g=>`<tr><td><b>${escapeHTML(g.pg)}</b></td><td class="money">${g.depCount?moneyWhole(roundDepositTotal(g.dep)):'—'}</td><td class="money">${g.depCount?money(roundFeeTotal(g.depFee)):'—'}</td><td class="money">${g.wdCount?money(g.wd):'—'}</td><td class="money">${g.wdCount?money(roundFeeTotal(g.wdFee)):'—'}</td></tr>`).join('');
+ const mapping=[];
+ const mappingB=[];
+ entries.forEach(g=>{
+   const brand=g.brand||'UNMAPPED';
+   // Round each final Brand + PG fee total upward; Deposit and Withdrawal use the same rule.
+   const depositFeeForCopy = formatFee(g.depFee);
+   const withdrawalFeeForCopy = formatFee(g.wdFee);
+   if(g.depCount){
+     mapping.push([brand,'','Deposit',g.pg,formatWhole(g.dep)]);
+     mapping.push([brand,'','PG Expenses',g.pg,depositFeeForCopy]);
+     mappingB.push([brand,'','Deposit',g.pg,formatWhole(g.dep)]);
+     mappingB.push([brand,'','Deposit Fee',g.pg,depositFeeForCopy]);
+   }
+   if(g.wdCount){
+     mapping.push([brand,'','Withdrawal',g.pg,formatPlain(-g.wd)]);
+     mapping.push([brand,'','PG Expenses',g.pg,withdrawalFeeForCopy]);
+     mappingB.push([brand,'','Withdrawal',g.pg,formatPlain(-g.wd)]);
+     mappingB.push([brand,'','Withdrawal Fee',g.pg,withdrawalFeeForCopy]);
+   }
+ });
+ document.getElementById('excelMapping').value=mapping.map(row=>row.join('\t')).join('\n');
+ document.getElementById('excelMappingB').value=mappingB.map(row=>row.join('\t')).join('\n');
+}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+document.getElementById('bothCsvFiles').addEventListener('change',async e=>{
+ const files=Array.from(e.target.files||[]);
+ const status={set textContent(value){}};
+ if(!files.length){status.textContent='Select one or more CSV files.';return;}
+ let allDeposit=[],allWithdrawal=[],depositFiles=0,withdrawalFiles=0,ignored=[];
+ for(const file of files){
+   try{
+     const rows=parseCSV(await file.text());
+     if(!rows.length){ignored.push(file.name+' (empty/unreadable)');continue;}
+     const headers=Object.keys(rows[0]).map(h=>h.trim().replace(/^\uFEFF/,''));
+     if(headers.includes('Status')&&headers.includes('Bank Name')&&headers.includes('TxId')&&headers.includes('Amount')&&headers.includes('Processing Fee')){
+       allDeposit=allDeposit.concat(rows);depositFiles++;
+     }else if(headers.includes('Final Approval Status')&&headers.includes('Provider')&&headers.includes('TxId')&&headers.includes('Amount')&&headers.includes('Processing Fee')){
+       allWithdrawal=allWithdrawal.concat(rows);withdrawalFiles++;
+     }else{
+       ignored.push(file.name+' (not a recognized Deposit/Withdrawal CSV)');
+     }
+   }catch(err){ignored.push(file.name+' (could not read)');}
+ }
+ if(!depositFiles&&!withdrawalFiles){
+   document.getElementById('copyStatus').textContent='No recognized Deposit or Withdrawal CSV found. Please check the file headers.';
+   return;
+ }
+ depositRows=allDeposit;
+ withdrawalRows=allWithdrawal;
+ updateBrandFilter();
+ aggregate();
+ const allDates=[...depositRows.map(r=>r['Requested At']),...withdrawalRows.map(r=>r['Created At'])].filter(Boolean).map(x=>x.slice(0,10)).sort();
+
+ const loadedParts=[];
+ if(depositFiles) loadedParts.push(depositFiles+' Deposit file(s)');
+ if(withdrawalFiles) loadedParts.push(withdrawalFiles+' Withdrawal file(s)');
+ const excludedRows=[...depositRows.filter(r=>isExcludedProvider(r['Bank Name'])),...withdrawalRows.filter(r=>isExcludedProvider(r.Provider))].length;
+ document.getElementById('copyStatus').textContent='Loaded '+loadedParts.join(' + ')+'. '+depositRows.length.toLocaleString()+' deposit rows and '+withdrawalRows.length.toLocaleString()+' withdrawal rows read; '+excludedRows.toLocaleString()+' manual-provider rows excluded from calculations.'+(ignored.length?' Ignored: '+ignored.join('; '):'');
+});
+const dates=[...depositRows.map(r=>r['Requested At']),...withdrawalRows.map(r=>r['Created At'])].filter(Boolean).map(x=>x.slice(0,10)).sort();
+
+updateBrandFilter();
+aggregate();
+document.getElementById('copyMapping').addEventListener('click',()=>{
+ const box=document.getElementById('excelMapping');
+ box.focus();box.select();box.setSelectionRange(0,box.value.length);
+ let copied=false;
+ try{copied=document.execCommand('copy');}catch(e){copied=false;}
+ const status=document.getElementById('copyStatus');
+ if(copied){status.textContent='Copied! Now paste directly into Excel.';}
+ else{status.textContent='Text selected. Press Ctrl+C, then paste into Excel.';}
+});
+document.getElementById('copyMappingB').addEventListener('click',()=>{
+ const box=document.getElementById('excelMappingB');
+ box.focus();box.select();box.setSelectionRange(0,box.value.length);
+ let copied=false;
+ try{copied=document.execCommand('copy');}catch(e){copied=false;}
+ const status=document.getElementById('copyStatus');
+ if(copied){status.textContent='Copy B copied! Paste the 3-column format directly into Excel.';}
+ else{status.textContent='Copy B text selected. Press Ctrl+C, then paste into Excel.';}
+});
+</script></body></html>
